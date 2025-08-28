@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Header + Sidebar Tailwind</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6.7.2 -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+    // Tailwind config: dark mode via class
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: { colors: { primary: '#4F46E5' } }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 transition-colors flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-900 shadow-lg
+                         transform -translate-x-full md:translate-x-0 transition-transform z-40">
+  <!-- Usuario / Branding -->
+  <div class="px-6 pt-8 pb-4 border-b border-gray-200 dark:border-gray-700">
+    <div class="flex items-center space-x-3">
+      <img src="https://i.pravatar.cc/48" alt="Avatar" class="w-10 h-10 rounded-full ring-2 ring-primary" />
+      <div>
+        <p class="text-lg font-semibold text-gray-800 dark:text-gray-100">Mario Dev</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Administrador</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación principal -->
+  <nav class="mt-6">
+    <p class="px-6 text-xs font-medium text-gray-400 uppercase">Dashboard</p>
+    <a href="#" class="flex items-center px-6 py-3 mt-2 text-gray-700 dark:text-gray-200 rounded-lg
+                      hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group">
+      <i class="fas fa-chart-line w-5 group-hover:text-primary"></i>
+      <span class="ml-4 group-hover:text-primary">Visión general</span>
+    </a>
+    <a href="#" class="flex items-center px-6 py-3 mt-1 text-gray-700 dark:text-gray-200 rounded-lg
+                      bg-gray-100 dark:bg-gray-800 transition-colors group">
+      <i class="fas fa-table w-5 text-primary"></i>
+      <span class="ml-4 text-primary font-medium">Informes</span>
+      <span class="ml-auto inline-block bg-primary text-white text-xs font-semibold px-2 py-0.5 rounded">3</span>
+    </a>
+
+    <p class="px-6 mt-8 text-xs font-medium text-gray-400 uppercase">Proyectos</p>
+    <a href="#" class="flex items-center px-6 py-3 mt-2 text-gray-700 dark:text-gray-200 rounded-lg
+                      hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+      <i class="fas fa-folder-open w-5"></i>
+      <span class="ml-4">Mis Proyectos</span>
+    </a>
+    <a href="#" class="flex items-center px-6 py-3 mt-1 text-gray-700 dark:text-gray-200 rounded-lg
+                      hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+      <i class="fas fa-plus w-5"></i>
+      <span class="ml-4">Nuevo Proyecto</span>
+    </a>
+
+    <p class="px-6 mt-8 text-xs font-medium text-gray-400 uppercase">Ajustes</p>
+    <a href="#" class="flex items-center px-6 py-3 mt-2 text-gray-700 dark:text-gray-200 rounded-lg
+                      hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+      <i class="fas fa-cog w-5"></i>
+      <span class="ml-4">Configuración</span>
+    </a>
+    <a href="#" class="flex items-center px-6 py-3 mt-1 text-gray-700 dark:text-gray-200 rounded-lg
+                      hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+      <i class="fas fa-shield-alt w-5"></i>
+      <span class="ml-4">Seguridad</span>
+    </a>
+  </nav>
+
+  <!-- Footer de la sidebar -->
+  <div class="absolute bottom-0 w-full px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+    <a href="#" class="flex items-center text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
+      <i class="fas fa-sign-out-alt w-5"></i>
+      <span class="ml-4">Cerrar sesión</span>
+    </a>
+  </div>
+</aside>
+
+  <!-- Main content wrapper (header + page) -->
+  <div class="flex-1 flex flex-col md:pl-64">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 bg-white/60 dark:bg-gray-800/60 z-30 backdrop-blur-md shadow-md">
+      <div class="max-w-7xl mx-auto flex items-center justify-between p-4 h-16">
+        <!-- Mobile sidebar toggle -->
+        <button id="btn-sidebar-toggle" class="md:hidden p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none">
+          <i class="fas fa-bars text-xl text-gray-700 dark:text-gray-300"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="#" class="text-2xl font-bold text-gray-800 dark:text-gray-100">
+          Mario<code class="text-primary">Dev</code>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex space-x-8 text-black dark:text-white">
+          <a href="#" class="px-2 py-1 relative group">
+            Inicio
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <a href="#" class="px-2 py-1 relative group">
+            Servicios
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <a href="#" class="px-2 py-1 relative group">
+            Precios
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-200"></span>
+          </a>
+          <a href="#" class="px-2 py-1 relative group">
+            Contacto
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-200"></span>
+          </a>
+        </nav>
+
+        <!-- Controls -->
+        <div class="flex items-center space-x-10">
+          <!-- Search -->
+          <div class="hidden lg:flex items-center bg-gray-200 dark:bg-gray-700 px-3 py-2 rounded-full transition-all focus-within:w-64 w-40">
+            <input type="text" placeholder="Buscar..." class="bg-transparent text-black dark:text-white focus:outline-none w-full" />
+            <i class="fas fa-search text-gray-500 dark:text-gray-300 text-sm ml-2" tabindex="0"></i>
+          </div>
+
+          <!-- Dark mode toggle -->
+          <button id="toggle-dark" class="text-gray-700 dark:text-gray-300 focus:outline-none">
+            <i id="sun-icon" class="fas fa-sun hidden text-xl text-amber-300"></i>
+            <i id="moon-icon" class="fas fa-moon text-xl"></i>
+          </button>
+
+          <!-- User dropdown -->
+          <div class="relative">
+            <button id="btn-user" class="w-8 h-8 rounded-full overflow-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+              <img src="https://i.pravatar.cc/100" alt="Avatar usuario" />
+            </button>
+            <div id="menu-user" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 dark:text-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+              <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">Perfil</a>
+              <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">Ajustes</a>
+              <div class="border-t border-gray-200 dark:border-gray-600"></div>
+              <a href="#" class="block px-4 py-2 text-red-600 hover:bg-red-100 dark:hover:bg-red-600">Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile drawer (inside sidebar) -->
+    <div id="drawer" class="hidden">
+      <nav class="px-2 pt-2 pb-4 space-y-1 bg-white dark:bg-gray-800">
+        <a href="#" class="block px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">Inicio</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">Servicios</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">Precios</a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">Contacto</a>
+      </nav>
+    </div>
+
+    <!-- MAIN -->
+    <main class="pt-24 p-4">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-100">Bienvenido</h2>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">Este es un ejemplo avanzado de cabecera + sidebar responsive.</p>
+        <!-- Aquí tu contenido larguísimo para ver el scroll -->
+        <div class="mt-8 space-y-8">
+          <p>Lorem ipsum …</p>
+          <!-- etc. -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Dark mode persistence and toggle
+    const html = document.documentElement;
+    const toggleDark = document.getElementById('toggle-dark');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    let dark = localStorage.getItem('dark') === 'true';
+    const updateDark = () => {
+      html.classList.toggle('dark', dark);
+      sunIcon.classList.toggle('hidden', !dark);
+      moonIcon.classList.toggle('hidden', dark);
+      localStorage.setItem('dark', dark);
+    };
+    toggleDark.addEventListener('click', () => { dark = !dark; updateDark(); });
+    updateDark();
+
+    // Mobile sidebar toggle
+    const btnSidebar = document.getElementById('btn-sidebar-toggle');
+    const sidebar = document.getElementById('sidebar');
+    btnSidebar.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+    });
+
+    // User dropdown toggle
+    const btnUser = document.getElementById('btn-user');
+    const menuUser = document.getElementById('menu-user');
+    btnUser.addEventListener('click', () => menuUser.classList.toggle('hidden'));
+    document.addEventListener('click', e => {
+      if (!btnUser.contains(e.target) && !menuUser.contains(e.target)) {
+        menuUser.classList.add('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
